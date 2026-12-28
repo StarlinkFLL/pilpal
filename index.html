@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PillPal - Smart Medicine Assistant</title>
+<meta name="description" content="PillPal is a low-cost student project that identifies medicines with a camera and AI, speaks the result aloud, and reminds people to take them on time.">
+<style>
+:root{
+  --bg:#f6f8fc; --card:#ffffff; --text:#1b2433; --muted:#5b6678;
+  --brand:#1f4fd8; --brand-dark:#14378f; --accent:#e63e5c; --line:#e3e8f1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
+img,video{max-width:100%;display:block}
+a{color:var(--brand)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* nav */
+header{position:sticky;top:0;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;max-width:1040px;margin:0 auto;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.2rem;color:var(--brand-dark);text-decoration:none}
+.logo span{color:var(--accent)}
+nav a{margin-left:16px;text-decoration:none;color:var(--muted);font-size:.95rem}
+nav a:hover{color:var(--brand)}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#14378f,#1f4fd8);color:#fff;padding:64px 0}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(2rem,5vw,3rem);margin:0 0 12px;line-height:1.15}
+.hero p{font-size:1.1rem;margin:0 0 24px;color:#dbe4ff}
+.btn{display:inline-block;background:#fff;color:var(--brand-dark);padding:12px 22px;border-radius:8px;font-weight:700;text-decoration:none;margin-right:10px}
+.btn.alt{background:transparent;color:#fff;border:2px solid #fff}
+.hero img{border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+
+/* sections */
+section{padding:56px 0}
+section.alt{background:#fff}
+h2{font-size:1.8rem;margin:0 0 8px;color:var(--brand-dark)}
+.lead{color:var(--muted);margin:0 0 28px;max-width:720px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{margin:0 0 6px;font-size:1.1rem}
+.card p{margin:0;color:var(--muted);font-size:.97rem}
+.num{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;align-items:center;justify-content:center;margin-bottom:10px}
+
+/* media */
+figure{margin:0}
+figure img,.ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#e9eef8}
+figcaption{font-size:.9rem;color:var(--muted);margin-top:8px}
+video{width:100%;border-radius:12px;background:#000;border:1px solid var(--line)}
+
+/* table */
+.tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:420px}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#eef2fb;color:var(--brand-dark);font-size:.9rem}
+td.r,th.r{text-align:right}
+tr.sub td{font-weight:700;background:#f8faff}
+tr.total td{font-weight:800;background:#eaf0ff}
+tr.retail td{font-weight:800;background:var(--brand);color:#fff;border-bottom:0}
+tr:last-child td{border-bottom:0}
+
+.note{font-size:.9rem;color:var(--muted);margin-top:14px}
+.pill{display:inline-block;background:#eaf0ff;color:var(--brand-dark);border-radius:999px;padding:4px 12px;font-size:.85rem;margin:3px 4px 3px 0}
+.quote{border-left:4px solid var(--accent);background:#fff;padding:16px 20px;border-radius:0 12px 12px 0;color:var(--muted)}
+
+footer{background:#0f1b3d;color:#b9c4e4;padding:32px 0;font-size:.92rem}
+footer strong{color:#fff}
+
+@media (max-width:800px){
+  .hero .wrap,.g2,.g3{grid-template-columns:1fr}
+  nav a{margin:0 12px 0 0}
+  .hero{padding:44px 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#top">Pill<span>Pal</span></a>
+    <nav>
+      <a href="#problem">Why</a>
+      <a href="#how">How it works</a>
+      <a href="#impact">Impact</a>
+      <a href="#demo">Demo</a>
+      <a href="#cost">Cost</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Your medicine, read aloud and never forgotten.</h1>
+      <p>PillPal is a low-cost assistive device that identifies a medicine from a photo, speaks what it is in your language, and reminds you when to take it.</p>
+      <a class="btn" href="#how">See how it works</a>
+      <a class="btn alt" href="#cost">View cost</a>
+    </div>
+    <img src="images/prototype.jpg" alt="PillPal prototype with OLED screen, three buttons and webcam" width="640" height="480">
+  </div>
+</div>
+
+<section id="problem">
+  <div class="wrap">
+    <h2>The problem</h2>
+    <p class="lead">Taking the right medicine at the right time sounds simple, but for many people it is not.</p>
+    <div class="grid g3">
+      <div class="card"><h3>Dementia and memory loss</h3><p>Forgetting whether a dose was taken, or taking it twice, is a common and serious risk.</p></div>
+      <div class="card"><h3>Visual impairment</h3><p>Tiny printed labels are impossible to read without help, and help is not always there.</p></div>
+      <div class="card"><h3>Emergencies and panic</h3><p>During an asthma or anxiety attack, vision can blur and thinking becomes hard. That is when the right medicine matters most.</p></div>
+      <div class="card"><h3>Cut strips, no box</h3><p>In many places, including parts of India, pharmacies hand over a few tablets cut from a strip. The box, name and instructions are gone.</p></div>
+      <div class="card"><h3>Poor print quality</h3><p>Worn, faded or crumpled packaging makes labels hard to read even for people with good eyesight.</p></div>
+      <div class="card"><h3>Carers and nurses</h3><p>People who manage several patients' medicines need a quick second check to avoid mix-ups.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lead">Four simple steps, using three buttons and a speaker. No smartphone needed.</p>
+    <div class="grid g2">
+      <div class="card"><div class="num">1</div><h3>Show the medicine</h3><p>Hold the strip or box in front of the webcam and press the main button.</p></div>
+      <div class="card"><div class="num">2</div><h3>AI reads the label</h3><p>The photo is sent to Google Gemini, which finds the medicine name, its type and its main use in simple words.</p></div>
+      <div class="card"><div class="num">3</div><h3>It speaks the answer</h3><p>The result is read aloud and shown on the small OLED screen. Hold the button to switch between English, Hindi and Arabic voices.</p></div>
+      <div class="card"><div class="num">4</div><h3>Save and get reminded</h3><p>Pick the time and whether it is taken before or after food. Every day at that time PillPal speaks a reminder.</p></div>
+    </div>
+    <p style="margin-top:24px">
+      <span class="pill">Raspberry Pi Zero 2 W</span>
+      <span class="pill">USB webcam</span>
+      <span class="pill">SSD1306 OLED</span>
+      <span class="pill">Speaker</span>
+      <span class="pill">Python</span>
+      <span class="pill">Google Gemini</span>
+      <span class="pill">Google text-to-speech</span>
+    </p>
+  </div>
+</section>
+
+<section id="impact">
+  <div class="wrap">
+    <h2>Who it helps</h2>
+    <p class="lead">PillPal is built around people who struggle with reading or remembering.</p>
+    <div class="grid g2">
+      <div class="card"><h3>Older adults</h3><p>Voice-first and button-based, so it is easy to use without learning a phone app. Hindi and Arabic voices make it usable for many families.</p></div>
+      <div class="card"><h3>People with dementia</h3><p>A built-in daily reminder says the medicine name and when to take it, so it does not depend on memory.</p></div>
+      <div class="card"><h3>Visually impaired users</h3><p>The medicine is identified and spoken aloud, so no reading is needed.</p></div>
+      <div class="card"><h3>Emergency moments</h3><p>When vision is blurry or the label is unreadable, the device can still tell you what you are holding.</p></div>
+    </div>
+    <p class="quote" style="margin-top:24px">PillPal is an assistive tool, not a replacement for a doctor or pharmacist. If the label is unclear, it says so and asks for a clearer photo.</p>
+  </div>
+</section>
+
+<section class="alt" id="demo">
+  <div class="wrap">
+    <h2>Demo and testing</h2>
+    <p class="lead">PillPal in action, including testing with family members.</p>
+    <video controls preload="metadata" poster="images/prototype.jpg">
+      <source src="videos/demo.mp4" type="video/mp4">
+      Your browser does not support video. Upload your demo to <code>videos/demo.mp4</code>.
+    </video>
+    <div class="grid g2" style="margin-top:22px">
+      <figure>
+        <img src="images/testing-1.jpg" alt="Testing PillPal with an older family member" loading="lazy">
+        <figcaption>Testing the device with an older user.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/testing-2.jpg" alt="Explaining the PillPal project to family members" loading="lazy">
+        <figcaption>Explaining the project and collecting feedback.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="cost">
+  <div class="wrap">
+    <h2>Cost analysis</h2>
+    <p class="lead">Built to be affordable. All amounts in UAE dirhams (AED).</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Item</th><th class="r">Cost (AED)</th></tr></thead>
+        <tbody>
+          <tr><td>Raspberry Pi Zero 2 W</td><td class="r">100</td></tr>
+          <tr><td>Electrical components and wiring</td><td class="r">5</td></tr>
+          <tr><td>Cooling fan</td><td class="r">15</td></tr>
+          <tr><td>Webcam</td><td class="r">25</td></tr>
+          <tr><td>OLED screen</td><td class="r">15</td></tr>
+          <tr><td>Speaker</td><td class="r">20</td></tr>
+          <tr><td>Outer casing</td><td class="r">15</td></tr>
+          <tr class="sub"><td>Subtotal (parts)</td><td class="r">195</td></tr>
+          <tr><td>Overheads (research, development, maintenance)</td><td class="r">50</td></tr>
+          <tr><td>Contingency</td><td class="r">15</td></tr>
+          <tr class="total"><td>Total estimated cost</td><td class="r">260</td></tr>
+          <tr class="retail"><td>Proposed retail price</td><td class="r">290</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">This is a student project. Costs are estimates and the product is a prototype, not a certified medical device.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>What's next</h2>
+    <p class="lead">Ideas we would add with more time.</p>
+    <div class="grid g3">
+      <div class="card"><h3>Right-pill check</h3><p>At reminder time, scan the pill and confirm it matches the medicine that is due.</p></div>
+      <div class="card"><h3>Expiry warnings</h3><p>Read the expiry date from the pack and warn when a medicine is out of date.</p></div>
+      <div class="card"><h3>More languages</h3><p>Add more voices so more families can use PillPal in their own language.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong>PillPal</strong> - a student project by the PillPal team.<br>
+    Not a medical device. Always follow the advice of your doctor or pharmacist.
+  </div>
+</footer>
+
+</body>
+</html>
